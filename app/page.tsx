@@ -1,3 +1,4 @@
+import { Hero } from '@/components/aero/hero'
 import { Pass } from '@/components/aero/pass'
 import { HomeWindow } from '@/components/aero/home-window'
 import { WorkCard } from '@/components/aero/work-card'
@@ -7,9 +8,7 @@ export default function Page() {
   return (
     <main className="desktop">
       <div className="desktop-left">
-        <h1 className="hero-name" data-text={profile.name}>
-          <span>{profile.name}</span>
-        </h1>
+        <Hero name={profile.name} />
         <Pass />
       </div>
       <div className="desktop-right">
