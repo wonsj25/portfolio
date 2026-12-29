@@ -62,7 +62,6 @@ export function Results({ work }: { work: Work }) {
       <section className="result">
         <h2>결과물</h2>
         {work.resultNote && <p>{work.resultNote}</p>}
-        {photos.length > 0 && <Gallery items={photos} layout={work.award ? 'brand' : 'even'} />}
         {cards.length > 0 && (
           <div className="grid-two">
             {cards.map((m) => (
@@ -77,6 +76,7 @@ export function Results({ work }: { work: Work }) {
             ))}
           </div>
         )}
+        {photos.length > 0 && <Gallery items={photos} layout={work.award ? 'brand' : 'even'} />}
         {videos.length > 0 && (
           <div className={videos.length > 1 ? 'grid-two' : undefined}>
             {videos.map((m) => (

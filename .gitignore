@@ -17,9 +17,10 @@
 .DS_Store
 .vercel
 
-# 원본 자료 폴더 (사이트에서는 public/works 만 사용)
+# 원본 자료 폴더 (사이트에서는 public/works, public/aero 만 사용)
 /public/*/
 !/public/works/
+!/public/aero/
 
 # GitHub 파일당 100MB 제한 초과 (147MB)
 /public/works/dreamkium-buildup.mp4
