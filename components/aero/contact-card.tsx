@@ -15,7 +15,7 @@ export function ContactCard() {
       await navigator.clipboard.writeText(email)
       setStatus('복사됨')
     } catch {
-      setStatus('복사하지 못했다. 주소를 길게 눌러 복사한다')
+      setStatus('복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요')
     }
     setTimeout(() => setStatus(''), 2000)
   }

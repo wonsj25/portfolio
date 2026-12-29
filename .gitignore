@@ -24,3 +24,6 @@
 
 # GitHub 파일당 100MB 제한 초과 (147MB)
 /public/works/dreamkium-buildup.mp4
+
+# 개인 참고 문서 (공개 주소로 열리지 않게 제외)
+/public/*.pdf
