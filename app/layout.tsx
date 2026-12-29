@@ -1,12 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Michroma, Nanum_Gothic } from 'next/font/google'
+import { Audiowide, Michroma } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Taskbar } from '@/components/aero/taskbar'
 import { profile, works } from '@/lib/works'
 import './globals.css'
+import './look.css'
 
-const nanum = Nanum_Gothic({ weight: ['400', '700', '800'], preload: false, variable: '--font-nanum' })
+// 제목은 굴림, 본문은 프리텐다드. 파일은 app/fonts 안에 있다
+const pretendard = localFont({
+  src: [
+    { path: './fonts/Pretendard-Regular.subset.woff2', weight: '400' },
+    { path: './fonts/Pretendard-Bold.subset.woff2', weight: '700' },
+  ],
+  variable: '--font-pretendard',
+  adjustFontFallback: false,
+})
+const gulim = localFont({ src: './fonts/gulim.woff2', weight: '400', variable: '--font-gulim', adjustFontFallback: false })
 const michroma = Michroma({ weight: '400', subsets: ['latin'], variable: '--font-michroma' })
+const display = Audiowide({ weight: '400', subsets: ['latin'], variable: '--font-display' })
 
 const title = '원서진 포트폴리오 — 콘텐츠 마케팅'
 const description = `${profile.intro} AI 영상, 브랜드 디자인, SNS·롱폼 콘텐츠 작업 8개.`
@@ -24,7 +36,7 @@ export const viewport: Viewport = { colorScheme: 'light', themeColor: '#1A8FE0' 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${nanum.variable} ${michroma.variable}`}>
+    <html lang="ko" className={`${pretendard.variable} ${gulim.variable} ${michroma.variable} ${display.variable}`}>
       <body>
         <div className="wallpaper" aria-hidden />
         {children}

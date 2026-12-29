@@ -31,3 +31,5 @@
 !/public/aero/og.jpg
 !/public/aero/wallpaper.jpg
 !/public/aero/pass-photo.jpg
+!/public/aero/name-*.webp
+!/public/aero/icon-*.webp

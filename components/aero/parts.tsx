@@ -66,28 +66,8 @@ export function ToolList({ tools, className }: { tools: readonly ToolId[]; class
 
 export type IconName = 'award' | 'folder' | 'video'
 
+/** 창 제목과 하단 바의 유리 아이콘 */
 export function Icon({ name }: { name: IconName }) {
-  if (name === 'video')
-    return (
-      <svg className="icon" viewBox="0 0 20 20" aria-hidden>
-        <rect x="1" y="3" width="18" height="14" rx="3" fill="#2b8fe0" stroke="#0b5ca8" />
-        <rect x="2" y="4" width="16" height="6" rx="2" fill="#fff" opacity=".35" />
-        <path d="M8 6.5v7l6-3.5z" fill="#fff" />
-      </svg>
-    )
-  if (name === 'folder')
-    return (
-      <svg className="icon" viewBox="0 0 20 20" aria-hidden>
-        <path d="M1 5q0-1.5 1.5-1.5H8l2 2h7.5Q19 5.5 19 7v8.5q0 1.5-1.5 1.5h-15Q1 17 1 15.5z" fill="#4da31c" />
-        <path d="M1 9h18v6.5q0 1.5-1.5 1.5h-15Q1 17 1 15.5z" fill="#8fdc4a" />
-      </svg>
-    )
-  return (
-    <svg className="icon" viewBox="0 0 20 20" aria-hidden>
-      {[0, 30, 60].map((a) => (
-        <rect key={a} x="3" y="3" width="14" height="14" rx="2" fill="#f28a13" transform={`rotate(${a} 10 10)`} />
-      ))}
-      <circle cx="10" cy="10" r="4.5" fill="#fff3d6" stroke="#c96a00" />
-    </svg>
-  )
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="icon" src={`/aero/icon-${name}.webp`} alt="" draggable={false} />
 }

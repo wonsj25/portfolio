@@ -110,7 +110,7 @@ export function Results({ work }: { work: Work }) {
           <div className={videos.length > 1 ? 'grid-two' : undefined}>
             {videos.map((m) => (
               <div key={m.src}>
-                <Player src={m.src!} poster={m.poster} duration={m.duration} label={m.title ?? work.title} tall={m.ratio === 'story'} />
+                <Player src={m.src!} poster={m.poster} duration={m.duration} label={m.title ?? work.title} tall={m.ratio === 'story'} playAt={m.playAt} />
                 <Caption m={m.title ? { ...m, duration: undefined } : m} />
               </div>
             ))}

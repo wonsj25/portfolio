@@ -1,0 +1,257 @@
+/* 글꼴, 색감, 햇빛, 잔디, 카드 빛반사, 이름, 이름 장식.
+   globals.css 다음에 불러와서 같은 이름의 규칙을 덮어쓴다. */
+:root {
+  --body: var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --title: var(--font-gulim), var(--body);
+  --display: var(--font-display), var(--num);
+}
+
+/* 창 제목, 카드 제목, 활동 제목, 소제목은 굴림. 굴림은 굵기가 하나뿐이라 획을 조금 두껍게 한다 */
+.titlebar,
+.card-text strong,
+h1:not(.name-hero),
+h2 {
+  font-family: var(--title);
+  letter-spacing: -0.045em;
+  -webkit-text-stroke: 0.028em currentColor;
+}
+/* 일반 해상도 모니터에서는 획이 뭉치지 않게 덜 두껍게 */
+@media (max-resolution: 1.4dppx) {
+  .titlebar,
+  .card-text strong,
+  h1:not(.name-hero),
+  h2 {
+    -webkit-text-stroke-width: 0.008em;
+  }
+}
+
+/* 배경: 햇빛과 잔디가 있는 그림 */
+.wallpaper {
+  background: #4aa7ea url('/aero/wallpaper.jpg') 38% 100% / cover no-repeat;
+}
+
+/* 이름: Audiowide 두 줄. 뒤에는 민들레, 앞에는 유리 방울과 반짝임을 겹친다.
+   장식 크기와 위치는 글자 크기(em)를 따라가므로 화면이 바뀌어도 함께 움직인다 */
+.desktop {
+  overflow-x: clip;
+}
+.name-hero {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  padding-left: 10px;
+  font-family: var(--display);
+  font-size: min(23.5vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.name-hero::before,
+.name-hero::after {
+  content: '';
+  position: absolute;
+  top: -0.219em;
+  left: -0.147em;
+  width: 4.274em;
+  height: 3.906em;
+  background: url('/aero/name-back.webp') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.name-hero::after {
+  background-image: url('/aero/name-front.webp');
+}
+.name-hero span[aria-hidden] {
+  position: relative;
+  display: block;
+  width: max-content;
+  padding: 0 0.06em 0.05em 0;
+  background: linear-gradient(#fff 48%, #d3efff 60%, #fff 88%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px #06386b8c) drop-shadow(0 6px 16px #06386b59);
+}
+
+/* 첫 화면의 두 창: 뒤 배경이 비치는 유리. 같은 파랑에서 밝기만 다르다. 활동 화면의 창은 지금 모습 그대로 둔다 */
+.win-awards,
+.win-others {
+  border-color: var(--frame);
+  background: linear-gradient(180deg, var(--g1) 0, var(--g2) 22px, var(--g3) 23px, var(--g4) 48px, var(--g4) 100%);
+  -webkit-backdrop-filter: blur(9px) saturate(1.25);
+  backdrop-filter: blur(9px) saturate(1.25);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 14px 34px rgb(4 42 84 / 0.32), 0 2px 6px rgb(4 42 84 / 0.24);
+}
+.win-awards {
+  --frame: #6fb0df;
+  --g1: rgb(240 250 255 / 0.84);
+  --g2: rgb(202 233 254 / 0.74);
+  --g3: rgb(166 217 250 / 0.74);
+  --g4: rgb(196 231 254 / 0.64);
+  --head: #053763;
+  --head-shadow: 0 1px 0 #ffffffcc, 0 0 9px #ffffffb3;
+}
+.win-others {
+  --frame: #7fb0d4;
+  --g1: rgb(255 255 255 / 0.76);
+  --g2: rgb(236 248 255 / 0.6);
+  --g3: rgb(208 234 250 / 0.58);
+  --g4: rgb(232 246 255 / 0.42);
+  --head: #07406f;
+  --head-shadow: 0 1px 0 #ffffffe6, 0 0 9px #ffffffd9;
+}
+.win-awards .titlebar,
+.win-others .titlebar {
+  height: 46px;
+}
+.win-awards .titlebar h2,
+.win-others .titlebar h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--head);
+  text-shadow: var(--head-shadow);
+}
+.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.win-awards .titlebar .icon,
+.win-others .titlebar .icon {
+  width: 34px;
+  height: 34px;
+  margin-block: -4px;
+  filter: drop-shadow(0 1px 2px #0b4a8a4d);
+}
+.win-awards .window-body,
+.win-others .window-body {
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 0 0 3px 3px;
+  background: none;
+  padding: 10px 3px 4px;
+}
+/* 흰 카드가 유리 위에 또렷하게 떠 보이게 한다 */
+.win-awards .card,
+.win-others .card {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px rgb(20 84 140 / 0.35), 0 4px 10px rgb(4 42 84 / 0.3);
+}
+
+/* 수상 카드 모서리에 스티커처럼 붙인 유리 로제트. 로고 자리는 건드리지 않고 위에 겹친다 */
+.card:has(.card-rosette) {
+  overflow: visible;
+}
+.card:has(.card-rosette) .card-logo {
+  border-radius: 6px 6px 0 0;
+}
+.card:has(.card-rosette) .card-text {
+  border-radius: 0 0 6px 6px;
+}
+.card-rosette {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  right: -6px;
+  width: 42px;
+  height: auto;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 2px 3px #0b4a8a59);
+  pointer-events: none;
+}
+.card-award {
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .card-rosette {
+    width: clamp(44px, min(3.9vw, 7.4vh), 66px);
+  }
+  /* 두 창의 로고 크기를 똑같이 맞춘다. 창 높이가 낮으면 함께 줄어든다 */
+  .card-logo img {
+    max-height: clamp(60px, 12.4vh, 100px);
+  }
+}
+
+.card-text {
+  background: linear-gradient(180deg, #f8fdff 0, #e2f3fe 46%, #cbe7fa 50%, #dcf1fd 100%);
+}
+.win-awards .card:hover,
+.win-awards .card:focus-visible,
+.win-others .card:hover,
+.win-others .card:focus-visible {
+  box-shadow: 0 0 0 2px #35b1f5, 0 9px 18px rgb(10 80 150 / 0.4);
+}
+.taskbar {
+  border-top-color: #bfe6ff;
+  background: linear-gradient(180deg, rgb(106 178 224 / 0.94) 0, rgb(30 104 164 / 0.94) 47%, rgb(7 62 116 / 0.95) 50%, rgb(16 98 160 / 0.95) 100%);
+}
+.start {
+  border-color: #d9f3ff;
+  background: radial-gradient(circle at 50% 118%, #a8ff5a 0, #3fbf2a 34%, #0a7fc9 66%, #0a4c92 100%);
+  box-shadow: inset 0 13px 13px -5px rgb(255 255 255 / 0.85), 0 2px 9px rgb(0 20 50 / 0.55);
+}
+
+/* 신분증 카드: 무지갯빛 표면과 마우스를 따라오는 빛 */
+.pass {
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(118deg, #aef0ff 0, #c7ccff 24%, #ffc4ee 43%, #ffe9b0 58%, #b9ffd9 74%, #9fd8ff 100%);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.9), inset 0 0 26px rgb(255 255 255 / 0.7), -14px 24px 34px rgb(4 44 24 / 0.42);
+}
+.pass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(ellipse 60% 130% at 18% 120%, transparent 0 6px, rgb(255 255 255 / 0.55) 6px 7px),
+    repeating-radial-gradient(ellipse 70% 120% at 96% -20%, transparent 0 8px, rgb(120 90 220 / 0.17) 8px 9px);
+}
+/* 가만히 있을 때의 은은한 광택 */
+.pass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 46%, transparent 52%);
+  mix-blend-mode: soft-light;
+}
+/* 마우스를 올리면 켜지는 반사광 */
+.pass-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.1) 20%, transparent 40%),
+    linear-gradient(112deg, transparent calc(var(--gx, 50%) - 20%), rgb(120 230 255 / 0.24) calc(var(--gx, 50%) - 9%), rgb(255 255 255 / 0.26) var(--gx, 50%), rgb(255 190 240 / 0.24) calc(var(--gx, 50%) + 9%), transparent calc(var(--gx, 50%) + 20%));
+  transition: opacity 0.25s;
+}
+.pass-wrap:hover .pass-glare {
+  opacity: 1;
+}
+.pass-photo {
+  border-radius: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-glare {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* 좁은 화면에서는 해가 이름 뒤에 오지 않게 옆으로 옮긴다 */
+  .wallpaper {
+    background-position: 8% 100%;
+  }
+}
+/* 휴대폰에서 긴 활동명이 단어 중간에 끊기지 않게 한다 */
+@media (max-width: 639px) {
+  .card-text strong {
+    font-size: clamp(12px, 3.45vw, 15px);
+  }
+}
+@media (min-width: 1024px) {
+  .name-hero {
+    font-size: min(25.6cqw, 17.4vh);
+  }
+}

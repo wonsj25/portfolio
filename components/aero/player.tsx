@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 /** 누르기 전에는 영상을 내려받지 않는다. (PRD D-3) */
-export function Player({ src, poster, label, duration, tall }: { src: string; poster?: string; label: string; duration?: string; tall?: boolean }) {
+export function Player({ src, poster, label, duration, tall, playAt }: { src: string; poster?: string; label: string; duration?: string; tall?: boolean; playAt?: number }) {
   const ref = useRef<HTMLVideoElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -56,7 +56,13 @@ export function Player({ src, poster, label, duration, tall }: { src: string; po
           onLoadedMetadata={(e) => setTotal(e.currentTarget.duration)}
         />
         {!playing && (
-          <button type="button" className="big-play" onClick={toggle} aria-label={`${label} 재생`}>
+          <button
+            type="button"
+            className="big-play"
+            style={playAt ? { top: `${playAt}%`, bottom: 'auto', margin: '-38px auto 0' } : undefined}
+            onClick={toggle}
+            aria-label={`${label} 재생`}
+          >
             <span aria-hidden className="tri tri-right" />
           </button>
         )}

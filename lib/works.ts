@@ -23,6 +23,8 @@ export type Media = {
   /** public 폴더 기준 경로. .mp4면 영상으로, 나머지는 이미지로 표시된다. */
   src?: string
   poster?: string
+  /** 재생 버튼의 세로 위치(%). 대표 화면의 글자를 가릴 때만 쓴다. 없으면 한가운데 */
+  playAt?: number
   alt?: string
   /** 브랜드형에서 가로를 꽉 채울 사진 */
   span?: boolean
@@ -97,7 +99,7 @@ export const works: Work[] = [
       '한솔 제품은 일상 곳곳에 있지만 의식하기 어렵습니다. 그래서 사라진 상황을 보여줘 필요성을 유쾌하게 전했습니다.',
       'AI 영상 특유의 어색함을 줄이려고 친근한 3D 클레이 화풍으로 통일했습니다.',
     ],
-    media: [{ label: '영상', ratio: 'story', duration: '1:01', src: '/works/hansol.mp4', poster: '/works/hansol.jpg' }],
+    media: [{ label: '영상', ratio: 'story', duration: '1:01', src: '/works/hansol.mp4', poster: '/works/hansol-title.jpg', playAt: 78.5 }],
     outcome: {
       headline: '우수상(3위)',
       caption: '아이디어와 AI 활용 능력을 함께 인정받았습니다.',
@@ -123,7 +125,6 @@ export const works: Work[] = [
     intent: [
       '트랙터를 농기계가 아니라 가족의 추억 속 한 장면으로 보여주고자 했습니다.',
     ],
-    resultNote: '세 장면을 필름 화면으로 보여주고, 즉석사진 세 장으로 마무리했습니다.',
     media: [{ label: '영상 16:9', ratio: 'video', duration: '0:19', src: '/works/lsmtron.mp4', poster: '/works/lsmtron.jpg' }],
     outcome: {
       headline: 'AI 우수상',
@@ -236,10 +237,7 @@ export const works: Work[] = [
     ],
     outcome: null,
     links: [
-      { label: '오리엔테이션 게시물 1', href: 'https://www.instagram.com/p/DXQwZqcAFpC/' },
-      { label: '오리엔테이션 게시물 2', href: 'https://www.instagram.com/p/DXQv9j5gL6P/' },
       { label: '릴스: 디에이치 갤러리 탐방', href: 'https://www.instagram.com/reel/Db2XoVUTtKJ/' },
-      { label: '릴스: 대학생 멘토 MT', href: 'https://www.instagram.com/reel/DdQbKHwzFgH/' },
       { label: '블로그: 5월 진로 멘토링', href: 'https://blog.naver.com/dreammentoring/224311779113' },
       { label: '블로그: 10월 학습&진로 멘토링', href: 'https://blog.naver.com/dreammentoring/224477010285' },
       { label: '인스타그램 @dream_mentoring', href: 'https://www.instagram.com/dream_mentoring/' },
@@ -293,7 +291,7 @@ export const works: Work[] = [
       '온·오프라인 홍보물의 비주얼 콘텐츠 전반을 담당합니다.',
     ],
     intent: [
-      TBD,
+      '요청에 맞춰 눈에 띄게 디자인하되, 가독성과 정보 전달을 가장 먼저 고려했습니다.',
     ],
     media: [
       { label: '홍보물 이미지', ratio: 'landscape', src: '/works/academy-1.jpg', alt: '학원 출입문에 붙인 강좌 홍보 배너 3종' },
