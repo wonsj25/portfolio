@@ -242,7 +242,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* 카드 하나가 로고 줄과 글씨 줄, 두 줄을 차지한다. 창 안의 모든 카드가 같은 줄 높이를 쓴다 */
-  grid-auto-rows: minmax(116px, 1fr);
+  grid-auto-rows: 118px minmax(80px, auto);
   gap: 9px;
   height: 100%;
 }
@@ -285,19 +285,17 @@
   padding-top: 36px;
 }
 .card-text {
-  border-top: 1px solid #cfe3f3;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid #cfe3f3;
   background: linear-gradient(#fff, #e6f4fd 55%, #cdeafb);
-  padding: 7px 11px 8px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
+  padding: 9px 11px;
 }
 .card-text strong {
-  font-size: 14px;
+  min-width: 0;
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--ink);
 }
 /* 활용툴 */
@@ -1004,6 +1002,12 @@ a.strip-cell:focus-visible {
   .card-logo img {
     max-height: 100px;
   }
+  .card-text {
+    min-height: 68px;
+  }
+  .card-text strong {
+    font-size: clamp(16px, 1.1vw, 19px);
+  }
   .card:has(.card-badge) .card-logo {
     padding-top: 30px;
   }
@@ -1122,6 +1126,9 @@ a.strip-cell:focus-visible {
     right: 5px;
     padding: 1px 8px;
     font-size: 11px;
+  }
+  .card-text strong {
+    font-size: 14px;
   }
   .task {
     gap: 5px;

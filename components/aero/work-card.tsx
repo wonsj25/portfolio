@@ -10,8 +10,6 @@ export function WorkCard({ work }: { work: Work }) {
         {work.award && <span className="badge card-badge">{work.award}</span>}
         <span className="card-text">
           <strong>{work.title}</strong>
-          <span>{work.kind}</span>
-          <span>{work.period}</span>
         </span>
       </Link>
     </SharedTransition>

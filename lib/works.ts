@@ -108,7 +108,7 @@ export const works: Work[] = [
     short: 'LS엠트론',
     org: 'LS엠트론',
     logo: { src: '/works/logo-lsmtron.svg', alt: 'LS엠트론' },
-    title: 'LS엠트론 AI영상 공모전',
+    title: 'LS트랙터 UGC 공모전',
     kind: '개인 · AI 영상',
     period: '2026.06',
     award: 'AI 우수상',
@@ -126,7 +126,7 @@ export const works: Work[] = [
     resultNote: '세 장면을 필름 화면으로 보여주고, 즉석사진 세 장으로 마무리했습니다.',
     media: [{ label: '영상 16:9', ratio: 'video', duration: '0:19', src: '/works/lsmtron.mp4', poster: '/works/lsmtron.jpg' }],
     outcome: {
-      headline: '26 / 233',
+      headline: 'AI 우수상',
       caption: '접수작 233점 중 수상작 26편에 선정되었습니다.',
       notes: ['LS엠트론 공식 인스타그램에 게시되었습니다.'],
     },
@@ -225,7 +225,8 @@ export const works: Work[] = [
     ],
     media: [
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지' },
+      // 첫 칸 게시물 주소. 가운데와 오른쪽 칸의 주소를 받으면 두 번째, 세 번째를 바꾼다
+      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/'] },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '5월의 진로 멘토링 카드뉴스', src: '/works/dreamkium-card-2.jpg', alt: '5월의 진로 멘토링 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DZmw_YfE90E/', 'https://www.instagram.com/p/DZmwlmqE2Ev/', 'https://www.instagram.com/p/DZmwb7RkyFD/'] },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '함께 꿈키움 day 카드뉴스', src: '/works/dreamkium-card-3.jpg', alt: '함께 꿈키움 day 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DeN8UEWE16L/', 'https://www.instagram.com/p/DeN8PGLkyKl/', 'https://www.instagram.com/p/DeN78OMEwZ3/'] },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
