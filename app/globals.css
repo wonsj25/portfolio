@@ -8,7 +8,6 @@
   --muted: #3d5a78;
   --bar: 58px;
   --body: var(--font-nanum), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --title: var(--font-gugi), var(--body);
   --num: var(--font-michroma), var(--body);
 }
 
@@ -217,8 +216,8 @@
 }
 .hero-name {
   position: relative;
-  font-family: var(--title);
-  font-size: min(29vw, 150px);
+  font-size: min(31vw, 160px);
+  font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -229,7 +228,7 @@
   position: absolute;
   inset: 0;
   color: #fff;
-  -webkit-text-stroke: 0.1em #fff;
+  -webkit-text-stroke: 0.09em #fff;
   stroke-linejoin: round;
 }
 .hero-name span {
@@ -238,29 +237,22 @@
   background-clip: text;
   color: transparent;
 }
-.intro-pill {
-  border: 1px solid #ffffffd0;
-  border-radius: 99px;
-  background: linear-gradient(#f4faff, #cfe5f6);
-  box-shadow: 0 2px 6px #06284d40;
-  padding: 7px 18px;
-  font-weight: 700;
-}
 .grid-awards,
 .grid-others {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 카드 하나가 로고 줄과 글씨 줄, 두 줄을 차지한다. 창 안의 모든 카드가 같은 줄 높이를 쓴다 */
+  grid-auto-rows: minmax(116px, 1fr);
   gap: 9px;
   height: 100%;
 }
-.card-large,
-.card-wide {
-  grid-column: span 2;
-}
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 0;
   min-width: 0;
   overflow: hidden;
   border: 1px solid #9cc0dd;
@@ -275,19 +267,12 @@
   box-shadow: 0 7px 16px #0a254255;
 }
 .card-logo {
-  flex: 1;
+  min-width: 0;
   min-height: 92px;
   padding: 12px 14px;
 }
 .card-logo img {
   max-height: 72px;
-}
-.card-large .card-logo img {
-  max-height: 110px;
-  max-width: 78%;
-}
-.card-wide .card-logo img {
-  max-height: 60px;
 }
 .card-badge {
   position: absolute;
@@ -296,14 +281,11 @@
   rotate: 3deg;
 }
 /* 배지가 로고를 가리지 않게 아래로 내린다 */
-.card-small .card-badge + .card-text,
-.card-text {
-  border-top: 1px solid #cfe3f3;
-}
-.card-small:has(.card-badge) .card-logo {
+.card:has(.card-badge) .card-logo {
   padding-top: 36px;
 }
 .card-text {
+  border-top: 1px solid #cfe3f3;
   display: flex;
   flex-direction: column;
   background: linear-gradient(#fff, #e6f4fd 55%, #cdeafb);
@@ -318,43 +300,55 @@
   line-height: 1.3;
   color: var(--ink);
 }
-.card-large .card-text strong {
-  font-family: var(--title);
-  font-size: 20px;
-  font-weight: 400;
+/* 활용툴 */
+.logo-text {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--deep);
 }
-.contact {
+.tools ul {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  border: 1px solid #043763;
-  border-radius: 7px;
-  background: linear-gradient(#0b5fa8, #07508f 50%, #064680);
-  box-shadow: inset 0 0 0 1px #ffffff40;
+  flex-wrap: wrap;
+}
+.tools li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.tools img {
+  flex: none;
+  object-fit: contain;
+}
+.tools-label {
+  white-space: nowrap;
+}
+.info-tools {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  border: 1px solid #b4d0e6;
+  border-radius: 9px;
+  background: #fff;
   padding: 11px 13px;
-  font-size: 13px;
-  color: #fff;
-  min-width: 0;
-}
-.contact h3 {
-  font-size: 16px;
-  font-weight: 800;
-}
-.contact dd {
+  font-size: 14px;
   font-weight: 700;
+  line-height: 26px;
 }
-.contact dd button {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.info-tools .tools-label {
+  color: var(--deep);
 }
-.contact [role='status']:not(:empty) {
-  margin-left: 6px;
-  font-weight: 800;
-  color: #ffe070;
+.info-tools ul {
+  gap: 8px 14px;
+}
+.info-tools li {
+  gap: 6px;
+}
+.info-tools img {
+  width: 26px;
+  height: 26px;
 }
 
 /* 입장 카드 */
@@ -396,40 +390,51 @@
     linear-gradient(90deg, transparent 32%, #8a6410 32% 34%, transparent 34% 66%, #8a6410 66% 68%, transparent 68%),
     linear-gradient(transparent 48%, #8a6410 48% 52%, transparent 52%), linear-gradient(135deg, #ffe9a3, #d59f2b);
 }
+/* 제목과 아래 띠 사이를 사진이 채우고, 위아래 여백이 같게 한다 */
 .pass-photo {
   position: absolute;
-  top: 22%;
+  top: 21.8%;
   left: 5%;
-  width: 25%;
-  height: 48%;
+  width: 29.2%;
+  height: 56%;
+  object-fit: cover;
   border: 2px solid #fff;
   border-radius: 6px;
   box-shadow: 0 1px 4px #0a254255;
 }
+/* 이름, 소속, 활용툴 세 줄은 글자 크기와 글꼴이 같고, 사진 높이에 맞춰 고르게 놓는다 */
 .pass-info {
   position: absolute;
-  top: 20%;
-  left: 35%;
+  top: 21.8%;
+  left: 39%;
   display: grid;
-  gap: 1.3cqw;
-  font-size: max(3.6cqw, 12px);
+  align-content: space-evenly;
+  height: 56%;
+  font-size: 4.5cqw;
+  line-height: 1.35;
 }
 .pass-info div {
   display: flex;
-  align-items: baseline;
-  gap: 3cqw;
+  align-items: center;
+  gap: 2.5cqw;
 }
 .pass-info dt {
+  flex: none;
+  width: 3em;
   color: #3a4f68;
 }
 .pass-info dd {
   font-weight: 800;
+  white-space: nowrap;
 }
-.pass-info .pass-name {
-  font-family: var(--title);
-  font-size: 7.4cqw;
-  font-weight: 400;
-  line-height: 1.2;
+.pass-info ul {
+  display: flex;
+  gap: 1.1cqw;
+}
+.pass-info img {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  object-fit: contain;
 }
 .pass-mrz {
   position: absolute;
@@ -575,9 +580,9 @@
 }
 .info-title {
   margin-top: 14px;
-  font-family: var(--title);
   font-size: 25px;
   line-height: 1.28;
+  font-weight: 800;
 }
 .info-meta {
   display: flex;
@@ -641,6 +646,7 @@
 }
 .result {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .result + .result {
@@ -656,13 +662,14 @@
   gap: 4px;
 }
 .outcome .headline {
-  font-family: var(--title);
   font-size: 34px;
   line-height: 1.3;
   color: #2c6a08;
+  font-weight: 800;
 }
 .grid-two {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 .caption {
@@ -805,6 +812,9 @@
 .shot-empty.shot-portrait {
   aspect-ratio: 3 / 4;
 }
+.shot-empty.shot-video {
+  aspect-ratio: 16 / 9;
+}
 .shot-empty.shot-landscape {
   aspect-ratio: 4 / 3;
 }
@@ -872,10 +882,6 @@
 }
 
 @media (max-width: 1023px) {
-  .card-large .card-logo,
-  .card-wide .card-logo {
-    padding-top: 40px;
-  }
   .hero-name {
     margin-top: 4px;
   }
@@ -914,7 +920,7 @@
 @media (min-width: 1024px) {
   .desktop {
     display: grid;
-    grid-template-columns: minmax(0, 37fr) minmax(0, 60fr);
+    grid-template-columns: minmax(0, 39fr) minmax(0, 58fr);
     gap: 0 28px;
     height: 100dvh;
     min-height: 700px;
@@ -923,24 +929,24 @@
     padding: 20px 32px calc(var(--bar) + 18px);
   }
   .desktop-left {
-    align-items: flex-start;
-    justify-content: space-between;
+    container-type: inline-size;
+    justify-content: space-evenly;
     gap: 0;
     min-height: 0;
   }
   .hero-name {
-    font-size: min(12.2vw, 21vh, 210px);
+    font-size: min(35cqw, 23vh);
   }
   .pass-wrap {
     padding: 30px 14px 24px;
-    width: min(100%, 500px, 72vh);
+    width: min(100%, 80vh);
   }
   .desktop-right {
     min-height: 0;
     gap: 14px;
   }
   .win-awards {
-    flex: 1.62;
+    flex: 1;
     min-height: 0;
     margin-right: 26px;
   }
@@ -957,29 +963,22 @@
     touch-action: none;
     user-select: none;
   }
-  .grid-awards {
-    grid-template-columns: 1.12fr 1fr 1fr;
-    grid-template-rows: minmax(0, 0.94fr) minmax(0, 1fr);
-  }
-  .card-large {
-    grid-column: auto;
-    grid-row: span 2;
-  }
+  /* 두 창의 카드는 모두 같은 크기로, 한 줄에 4칸씩 놓는다 */
+  .grid-awards,
   .grid-others {
-    grid-template-columns: none;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 0;
   }
   .card-logo {
     min-height: 0;
     padding: 9px 14px;
   }
-  .card-small:has(.card-badge) .card-logo {
-    padding-top: 30px;
+  .card-logo img {
+    max-height: 100px;
   }
-  .contact {
-    overflow: auto;
+  .card:has(.card-badge) .card-logo {
+    padding-top: 30px;
   }
 
   .detail {
@@ -1089,7 +1088,7 @@
   }
 }
 
-/* 좁은 PC 폭에서 수상 배지가 로고를 가리지 않게 한다 */
+/* 좁은 PC 폭에서 수상 배지가 로고를 가리지 않고, 작업표시줄에 활동 8개가 다 보이게 한다 */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .card-badge {
     top: 5px;
@@ -1097,10 +1096,9 @@
     padding: 1px 8px;
     font-size: 11px;
   }
-  .card-wide .card-logo {
-    justify-content: flex-start;
-  }
-  .card-wide .card-logo img {
-    max-width: 66%;
+  .task {
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 13px;
   }
 }

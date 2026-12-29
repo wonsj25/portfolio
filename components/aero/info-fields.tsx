@@ -1,12 +1,12 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Line, visibleLines } from './parts'
+import { Line } from './parts'
 
-type Field = { key: string; label: string; lines?: string[] }
+type Field = { key: string; label: string; lines: string[] }
 
 export function InfoFields({ slug, fields }: { slug: string; fields: Field[] }) {
-  const shown = fields.map((f) => ({ ...f, lines: visibleLines(f.lines) })).filter((f) => f.lines.length)
+  const shown = fields.filter((f) => f.lines.length)
   // 모바일 탭은 내 역할을 먼저 보여준다. (PRD D-8)
   const tabs = [...shown].sort((a, b) => Number(b.key === 'role') - Number(a.key === 'role'))
   const [active, setActive] = useState(tabs[0]?.key)

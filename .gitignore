@@ -22,8 +22,12 @@
 !/public/works/
 !/public/aero/
 
-# GitHub 파일당 100MB 제한 초과 (147MB)
-/public/works/dreamkium-buildup.mp4
-
 # 개인 참고 문서 (공개 주소로 열리지 않게 제외)
 /public/*.pdf
+
+# 원본 증명사진과 디자인 레퍼런스 (사이트에서는 public/aero/pass-photo.jpg 만 사용)
+/public/증명사진.*
+/public/aero/*
+!/public/aero/og.jpg
+!/public/aero/wallpaper.jpg
+!/public/aero/pass-photo.jpg

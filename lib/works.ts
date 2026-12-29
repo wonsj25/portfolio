@@ -3,6 +3,17 @@ export const TBD = '[확인 필요]'
 /** 제출용 주소에서는 false. [확인 필요]가 붙은 줄과 칸을 숨긴다. (PRD C-3) */
 export const showPending = process.env.NEXT_PUBLIC_SUBMIT !== '1'
 
+/** 활용툴 로고. 받은 파일을 색과 모양 그대로 쓴다. */
+export const TOOLS = {
+  higgsfield: { name: '힉스필드', src: '/works/tool-higgsfield.png' },
+  capcut: { name: '캡컷', src: '/works/tool-capcut.png' },
+  premiere: { name: '프리미어 프로', src: '/works/tool-premiere.png' },
+  photoshop: { name: '포토샵', src: '/works/tool-photoshop.png' },
+  illustrator: { name: '일러스트레이터', src: '/works/tool-illustrator.png' },
+  miricanvas: { name: '미리캔버스', src: '/works/tool-miricanvas.png' },
+} as const
+export type ToolId = keyof typeof TOOLS
+
 export type Media = {
   label: string
   ratio: 'video' | 'square' | 'portrait' | 'landscape' | 'wide' | 'story' | 'cards'
@@ -28,7 +39,8 @@ export type Outcome = {
 }
 
 export type OrgLogo = {
-  src: string
+  /** 없으면 alt를 글자로 보여준다 */
+  src?: string
   alt: string
   /** 흰색 로고처럼 어두운 배경이 필요할 때 */
   dark?: boolean
@@ -42,6 +54,8 @@ export type Work = {
   kind: string
   period: string
   award?: string
+  /** 이 활동에서 쓴 프로그램 */
+  tools: ToolId[]
   summary: string
   /** 작업표시줄에 쓰는 짧은 이름 */
   short: string
@@ -52,7 +66,8 @@ export type Work = {
   /** 결과물 설명 한 줄 */
   resultNote?: string
   media: Media[]
-  outcome?: Outcome
+  /** null이면 성과 칸을 숨긴다 */
+  outcome?: Outcome | null
   links?: { label: string; href: string }[]
 }
 
@@ -66,20 +81,25 @@ export const works: Work[] = [
     kind: '개인 · AI 영상',
     period: '2026.09',
     award: '우수상(3위)',
-    summary: '「한솔이 사라진다면?」 일상에서 한솔 제품이 하나씩 사라지는 AI 숏폼입니다.',
+    tools: ['higgsfield', 'capcut'],
+    summary: '「한솔이 사라진다면?」 일상에서 한솔 제품이 하나씩 사라지는 상황을 그린 AI 숏폼 광고입니다. 기획부터 편집까지 혼자 완성했습니다.',
     task: [
       '한솔그룹의 브랜드 가치를 전하는 AI 숏폼을 만드는 과제였습니다.',
     ],
     role: [
-      '기획과 대본부터 AI 이미지·영상, 내레이션, 편집까지 혼자 맡았습니다.',
-      '캐릭터 모델 시트를 만들어 장면마다 얼굴과 모습이 바뀌지 않게 했습니다.',
+      '기획, 대본, AI 이미지와 영상 제작, 내레이션, 편집을 모두 맡았습니다.',
+      '캐릭터 모델 시트를 먼저 만들어 모든 장면에서 같은 인물로 보이게 했습니다.',
+      '장면 이미지 22컷을 먼저 확정하고 영상으로 옮겨, 장면당 평균 2~3번 만에 원하는 컷을 얻었습니다.',
     ],
     intent: [
-      '늘 곁에 있어 잘 몰랐던 한솔의 필요성을 유쾌하게 보여주고 싶었습니다.',
-      'AI 영상 특유의 어색함을 줄이려고 3D 클레이 애니메이션 화풍을 골랐습니다.',
+      '한솔 제품은 일상 곳곳에 있지만 의식하기 어렵습니다. 그래서 사라진 상황을 보여줘 필요성을 유쾌하게 전했습니다.',
+      'AI 영상 특유의 어색함을 줄이려고 친근한 3D 클레이 화풍으로 통일했습니다.',
     ],
     media: [{ label: '영상', ratio: 'story', duration: '1:01', src: '/works/hansol.mp4', poster: '/works/hansol.jpg' }],
-    outcome: { headline: '우수상(3위)' },
+    outcome: {
+      headline: '우수상(3위)',
+      caption: '아이디어와 AI 활용 능력을 함께 인정받았습니다.',
+    },
   },
   {
     slug: 'lsmtron',
@@ -90,22 +110,23 @@ export const works: Work[] = [
     kind: '개인 · AI 영상',
     period: '2026.06',
     award: 'AI 우수상',
+    tools: ['higgsfield', 'capcut'],
     summary: '「행복한 순간들」 트랙터와 함께한 가족의 순간을 담은 19초 AI 영상입니다.',
     task: [
       '‘LS트랙터와 함께하는 소중한 순간’을 주제로 한 UGC 공모전이었습니다.',
     ],
     role: [
-      'AI로 장면 이미지와 영상을 만들고 한 편으로 편집했습니다.',
+      '기획부터 AI 이미지와 영상 제작, 편집까지 혼자 맡았습니다.',
     ],
     intent: [
-      '트랙터를 농기계가 아니라 가족의 추억 속 한 장면으로 보여주고 싶었습니다.',
+      '트랙터를 농기계가 아니라 가족의 추억 속 한 장면으로 보여주고자 했습니다.',
     ],
     resultNote: '세 장면을 필름 화면으로 보여주고, 즉석사진 세 장으로 마무리했습니다.',
     media: [{ label: '영상 16:9', ratio: 'video', duration: '0:19', src: '/works/lsmtron.mp4', poster: '/works/lsmtron.jpg' }],
     outcome: {
       headline: '26 / 233',
-      caption: '접수작 233점 중 수상작 26편에 선정',
-      notes: ['LS엠트론 공식 인스타그램에 게시'],
+      caption: '접수작 233점 중 수상작 26편에 선정되었습니다.',
+      notes: ['LS엠트론 공식 인스타그램에 게시되었습니다.'],
     },
     links: [{ label: '인스타그램에서 보기', href: 'https://www.instagram.com/p/DZmP_2GEil3/?img_index=6' }],
   },
@@ -118,18 +139,19 @@ export const works: Work[] = [
     kind: '개인 · 브랜드 디자인',
     period: '2026.10',
     award: '수원시장상(1위)',
-    summary: '‘주안말 고추장’의 로고와 라벨을 디자인했습니다. 실제 제품과 축제 부스에 쓰였습니다.',
+    tools: ['illustrator'],
+    summary: '지역 특산품 ‘주안말 고추장’의 슬로건, 로고, 라벨을 만들었습니다. 실제 제품과 축제 부스에 쓰였습니다.',
     task: [
-      '조원2동 특산품인 ‘주안말 고추장’의 브랜드 디자인을 제안하는 과제였습니다.',
+      '조원2동 특산품의 정체성과 전통을 현대적으로 보여줄 브랜드 디자인을 제안하는 과제였습니다.',
     ],
     role: [
-      '슬로건을 기획하고 로고와 용기 라벨을 디자인했습니다.',
+      '슬로건 ‘조원2동 주민들의 햇살 담은 마음’을 기획했습니다.',
+      '브랜드 로고와 용기 라벨 스티커를 디자인했습니다.',
     ],
     intent: [
-      '주민들이 직접 담그고 나누는 정성을 장독대, 기와, 구름, 붓글씨로 담았습니다.',
-      '제품군이 늘어나도 이어 쓸 수 있도록 일관된 디자인 방향을 제안했습니다.',
+      '주민들이 직접 담그고 나누는 정성을 장독대, 기와, 구름, 붓글씨로 단순하게 담았습니다.',
+      '제품군이 늘어나도 이어 쓸 수 있도록 일관된 디자인 방향을 함께 제안했습니다.',
     ],
-    resultNote: '슬로건은 ‘조원2동 주민들의 햇살 담은 마음’입니다.',
     media: [
       { label: '로고', ratio: 'square', src: '/works/gochujang-logo.jpg', alt: '주안말 고추장 로고' },
       { label: '라벨 스티커 디자인', ratio: 'square', src: '/works/gochujang-label.jpg', alt: '주안말 고추장 용기 라벨 스티커 디자인' },
@@ -140,7 +162,7 @@ export const works: Work[] = [
     ],
     outcome: {
       headline: '수원시장상(1위)',
-      notes: ['실제 제품 라벨과 축제 부스에 적용'],
+      caption: '실제 제품 라벨과 지역 축제 홍보 부스에 적용되었습니다.',
     },
   },
   {
@@ -152,15 +174,17 @@ export const works: Work[] = [
     kind: '개인 · 브랜드 디자인',
     period: '2026.03~06',
     award: '최우수상(1위)',
-    summary: '축제 브랜드 ACENTIA의 플렉서블 아이덴티티를 만들고, 설문으로 디자인 가이드라인을 정리했습니다.',
+    tools: ['higgsfield'],
+    summary: '축제 브랜드 ACENTIA의 로고를 상황에 맞게 바꿔 쓰는 ‘플렉서블 아이덴티티’를 만들고, 설문으로 디자인 기준을 세웠습니다.',
     task: [
-      '새 축제 이름 ACENTIA가 생겼지만, 축제만의 시각 정체성은 부족했습니다.',
+      '새 축제 브랜드 ACENTIA가 생겼지만, 축제만의 시각 정체성은 부족했습니다.',
     ],
     role: [
-      'AI로 심볼 시안 3종을 만들고, 재학생 설문으로 어디까지 바꿔도 되는지 확인했습니다.',
+      '소비자행동론과 ‘생각의 예술적 표현’ 두 과목을 결합해 과제를 기획했습니다.',
+      'AI로 심볼 시안 3종을 만들고, 재학생 38명 설문으로 어디까지 바꿔도 되는지 수치로 확인했습니다.',
     ],
     intent: [
-      '학교 고유의 횃불 모양은 지키고, 글자와 외형은 축제에 맞게 바꿀 수 있게 했습니다.',
+      '학교 고유의 횃불 모양은 지키고, 글자와 바깥 요소는 축제에 맞게 바꿀 수 있게 했습니다.',
     ],
     resultNote: '심볼 시안 3종과 변형 예시, 굿즈 시안입니다. 시안과 굿즈 이미지는 생성형 AI로 만들었습니다.',
     media: [
@@ -172,8 +196,8 @@ export const works: Work[] = [
     ],
     outcome: {
       headline: '최우수상(1위)',
-      caption: '재학생 38명 설문에서 로고를 상황에 맞게 바꾸는 데 86.8%가 찬성',
-      notes: ['응답자의 52.6%가 불꽃 시안이 축제에 ‘매우 잘 어울린다’고 답했습니다.'],
+      caption: '설문 응답자의 86.8%가 로고를 상황에 맞게 바꾸는 데 찬성했습니다.',
+      notes: ['52.6%는 불꽃 시안이 축제에 ‘매우 잘 어울린다’고 답했습니다.'],
     },
   },
   {
@@ -184,17 +208,18 @@ export const works: Work[] = [
     title: '현대건설 꿈키움 멘토링 서포터즈',
     kind: '서포터즈 팀(3인) · SNS 콘텐츠',
     period: '2026.03~11',
-    summary: '서포터즈 팀에서 멘토링 활동 소식을 SNS 콘텐츠로 만들었습니다.',
+    tools: ['capcut', 'premiere', 'photoshop', 'miricanvas', 'illustrator'],
+    summary: '현대건설 꿈키움 멘토링 12기의 활동 소식을 카드뉴스, 릴스, 블로그, 영상으로 만들어 공식 채널에 전했습니다.',
     task: [
       '꿈키움 멘토링의 활동 내용과 소식을 SNS로 알리는 일이었습니다.',
     ],
     role: [
-      '팀이 한 일: 카드뉴스, 릴스, 블로그 콘텐츠를 만들었습니다.',
-      '내가 맡은 일: 빌드업데이와 대학생 멘토 MT 릴스를 기획했습니다.',
-      `카드뉴스, 촬영, 편집에서 맡은 일 ${TBD}`,
+      '3인 서포터즈 팀에서 카드뉴스 4세트, 릴스 2편, 블로그 글을 제작했습니다.',
+      '수료식용 성과보고영상을 기획했습니다.',
     ],
     intent: [
-      '모이는 순간부터 활동 공유, 인터뷰까지 순서대로 담아 현장을 따라가듯 볼 수 있게 했습니다.',
+      '릴스는 모이는 순간부터 활동, 인터뷰까지 순서대로 담아 현장을 따라가듯 볼 수 있게 했습니다.',
+      '성과보고영상은 인기 예능 형식을 빌려, 멘토와 멘티가 서로의 소개서를 읽고 소감을 나누는 인터뷰로 구성했습니다.',
     ],
     media: [
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지' },
@@ -203,7 +228,10 @@ export const works: Work[] = [
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
       { label: '영상', ratio: 'story', title: '꿈키움 빌드업데이', duration: '2:44', src: '/works/dreamkium-buildup.mp4', poster: '/works/dreamkium-buildup.jpg' },
       { label: '영상', ratio: 'story', title: '대학생 멘토 MT', duration: '1:47', src: '/works/dreamkium-mt.mp4', poster: '/works/dreamkium-mt.jpg' },
+      // 유튜브에 일부 공개로 올린 뒤 src(대표 화면), href(유튜브 주소), duration을 넣고 tbd를 지운다
+      { label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', tbd: true },
     ],
+    outcome: null,
     links: [
       { label: '발대식·오리엔테이션 게시물 1', href: 'https://www.instagram.com/p/DXQwZqcAFpC/' },
       { label: '발대식·오리엔테이션 게시물 2', href: 'https://www.instagram.com/p/DXQv9j5gL6P/' },
@@ -222,16 +250,18 @@ export const works: Work[] = [
     title: '아주대 대학일자리플러스센터 서포터즈',
     kind: '서포터즈 · 롱폼 영상',
     period: '2026.03~06',
-    summary: '센터 소식을 롱폼 영상으로 만들고, 행사 부스를 기획해 운영했습니다.',
+    tools: ['higgsfield', 'capcut', 'miricanvas'],
+    summary: '센터의 취업 지원 제도를 롱폼 영상 4편으로 알리고, 행사 부스를 기획해 운영했습니다.',
     task: [
       '학생들이 잘 모르는 센터의 취업 지원 제도와 행사를 알리는 일이었습니다.',
     ],
     role: [
-      '롱폼 영상 4편을 계획부터 AI 이미지·음성 제작, 편집, 자막까지 맡았습니다.',
+      '롱폼 영상 4편을 기획부터 AI 이미지와 음성 제작, 편집, 자막까지 맡았습니다.',
+      '평면 캐릭터를 3D로 바꿔, 장면마다 모습이 달라지던 문제를 해결했습니다.',
       '행사 부스를 기획하고 운영했습니다.',
     ],
     intent: [
-      '센터 캐릭터와 학교 마스코트의 대화에 유행하는 밈을 더해, 제도를 쉽고 가볍게 풀었습니다.',
+      '딱딱해지기 쉬운 제도 소개를 센터 캐릭터와 학교 마스코트의 대화, 유행하는 밈으로 쉽고 가볍게 풀었습니다.',
     ],
     media: [
       { label: '영상 16:9', ratio: 'video', title: '새로워진 학이통 U-chance 활용법', duration: '4:03', src: '/works/jobcenter-1.jpg', href: 'https://www.youtube.com/watch?v=K70oLJCboM4' },
@@ -241,19 +271,26 @@ export const works: Work[] = [
       { label: '행사 부스 사진', ratio: 'landscape', src: '/works/jobcenter-booth-1.jpg', alt: '뽑기 기계와 기념품을 놓은 행사 부스' },
       { label: '행사 부스 사진', ratio: 'landscape', src: '/works/jobcenter-booth-2.jpg', alt: '교내 행사장에 차린 센터 부스' },
     ],
-    outcome: { headline: '센터 공식 유튜브에 게시' },
+    outcome: null,
   },
   {
     slug: 'academy',
     short: '이안학원',
     org: '학원',
-    logo: { src: '/works/logo-ian.png', alt: '이안학원', dark: true },
+    logo: { src: '/works/logo-ian-blue.png', alt: '이안학원' },
     title: '학원 디자이너',
     kind: '아르바이트 · 홍보물 디자인',
     period: '2025.08~현재',
-    summary: '학원의 온·오프라인 홍보물 디자인을 맡고 있습니다.',
+    tools: ['illustrator', 'miricanvas'],
+    summary: '학원의 온·오프라인 홍보물 디자인을 2025년 8월부터 맡고 있습니다.',
+    task: [
+      '학원의 강좌와 모집 소식을 배너, 현수막, 포스터로 알리는 일입니다.',
+    ],
     role: [
-      '배너, 현수막, 포스터 등 홍보물의 비주얼 전반을 담당합니다.',
+      '온·오프라인 홍보물의 비주얼 콘텐츠 전반을 담당합니다.',
+    ],
+    intent: [
+      TBD,
     ],
     media: [
       { label: '홍보물 이미지', ratio: 'landscape', src: '/works/academy-1.jpg', alt: '학원 출입문에 붙인 강좌 홍보 배너 3종' },
@@ -261,16 +298,38 @@ export const works: Work[] = [
       { label: '홍보물 이미지', ratio: 'landscape', src: '/works/academy-3.jpg', alt: '약식논술·인문수리논술 홍보 포스터' },
       { label: '홍보물 이미지', ratio: 'landscape', src: '/works/academy-4.jpg', alt: '실전 수능반 모집 배너' },
     ],
+    outcome: null,
+  },
+  {
+    slug: 'library',
+    short: '미디어월',
+    org: '아주대학교 중앙도서관',
+    logo: { src: '/works/logo-library.png', alt: '아주대학교 중앙도서관' },
+    title: '중앙도서관 미디어아트 영상공모전',
+    kind: '공모전 출품 · AI 영상',
+    period: '2026.07',
+    tools: ['higgsfield', 'premiere'],
+    summary: '책 한 권이 펼쳐지며 바다와 우주, 구름 위 도서관으로 이어지는 43초 미디어월 영상입니다.',
+    task: [
+      '아주대학교 중앙도서관 미디어월을 위한 미디어아트 영상을 만드는 과제였습니다.',
+    ],
+    role: [
+      '이야기 구성부터 AI 영상 제작, 편집까지 맡았습니다.',
+    ],
+    intent: [
+      '‘책은 모든 것을 경험하게 해준다’는 메시지를 한 번의 여행으로 풀었습니다.',
+      '책이 열리며 시작해 다시 책으로 끝나게 하고, 천천히 떠다니는 움직임으로 장면을 이었습니다.',
+    ],
+    media: [{ label: '영상', ratio: 'video', duration: '0:43', src: '/works/library.mp4', poster: '/works/library.jpg' }],
+    outcome: null,
   },
 ]
 
 export const profile = {
   name: '원서진',
-  school: '아주대 경영학과',
-  year: '4학년',
-  intro: null as string | null,
-  email: null as string | null,
-  tools: 'Illustrator, 미리캔버스, CapCut' as string | null,
+  school: '아주대학교 경영학과',
+  intro: 'AI 영상과 브랜드 디자인을 직접 기획하고 만듭니다.',
+  tools: ['higgsfield', 'capcut', 'premiere', 'photoshop', 'illustrator', 'miricanvas'] as ToolId[],
 }
 
 export function getWork(slug: string) {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DetailWindow } from '@/components/aero/detail-window'
 import { InfoFields } from '@/components/aero/info-fields'
-import { LogoBox, SharedTransition } from '@/components/aero/parts'
+import { LogoBox, SharedTransition, ToolList, visibleLines } from '@/components/aero/parts'
 import { Results } from '@/components/aero/results'
 import { getWork, works } from '@/lib/works'
 
@@ -46,12 +46,13 @@ export default async function WorkPage({ params }: Props) {
                 <span>{work.kind}</span>
               </p>
               <p className="info-summary">{work.summary}</p>
+              <ToolList tools={work.tools} className="info-tools" />
               <InfoFields
                 slug={work.slug}
                 fields={[
-                  { key: 'task', label: '과제', lines: work.task },
-                  { key: 'role', label: '내 역할', lines: work.role },
-                  { key: 'intent', label: '의도', lines: work.intent },
+                  { key: 'task', label: '과제', lines: visibleLines(work.task) },
+                  { key: 'role', label: '내 역할', lines: visibleLines(work.role) },
+                  { key: 'intent', label: '의도', lines: visibleLines(work.intent) },
                 ]}
               />
             </>

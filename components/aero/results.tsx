@@ -99,7 +99,7 @@ export function Results({ work }: { work: Work }) {
           </ul>
         )}
       </section>
-      {(o || showPending) && (
+      {(o || (o === undefined && showPending)) && (
         <section className="result outcome">
           <h2>성과</h2>
           {o ? (

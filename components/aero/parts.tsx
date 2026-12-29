@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
-import { showPending, TBD, type OrgLogo } from '@/lib/works'
+import { showPending, TBD, TOOLS, type OrgLogo, type ToolId } from '@/lib/works'
 
 const NativeViewTransition = (
   React as unknown as { ViewTransition?: React.ComponentType<{ name: string; children: React.ReactNode }> }
@@ -37,9 +37,30 @@ export function Line({ text }: { text: string }) {
 export function LogoBox({ logo, className }: { logo: OrgLogo; className?: string }) {
   return (
     <span className={cn('logo-box', logo.dark && 'logo-box-dark', className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logo.src} alt={logo.alt} draggable={false} />
+      {logo.src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={logo.src} alt={logo.alt} draggable={false} />
+      ) : (
+        <span className="logo-text">{logo.alt}</span>
+      )}
     </span>
+  )
+}
+
+export function ToolList({ tools, className }: { tools: readonly ToolId[]; className?: string }) {
+  return (
+    <div className={cn('tools', className)}>
+      <span className="tools-label">활용툴 :</span>
+      <ul>
+        {tools.map((id) => (
+          <li key={id}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={TOOLS[id].src} alt="" draggable={false} />
+            <span>{TOOLS[id].name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
