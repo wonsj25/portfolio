@@ -53,6 +53,26 @@ function CardStrip({ m }: { m: Media }) {
   )
 }
 
+/** 블로그 표지. 카드뉴스 칸과 같은 높이의 정사각형으로 놓는다. */
+function BlogStrip({ m }: { m: Media }) {
+  return (
+    <div className="strip strip-square">
+      {m.covers!.map((c) => (
+        <div key={c.href}>
+          <a href={c.href} {...ext} className="strip-cell" aria-label={`블로그 ${c.title} 새 탭에서 보기`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={c.src} alt="" loading="lazy" />
+            <span aria-hidden className="go">
+              ↗
+            </span>
+          </a>
+          <p className="caption">{c.title}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function YouTube({ m }: { m: Media }) {
   return (
     <div>
@@ -68,12 +88,48 @@ function YouTube({ m }: { m: Media }) {
   )
 }
 
-export function Results({ work }: { work: Work }) {
-  const media = work.media.filter((m) => showPending || m.src)
+function MediaBlocks({ media, work }: { media: Media[]; work: Work }) {
   const videos = media.filter((m) => m.src?.endsWith('.mp4'))
-  const tubes = media.filter((m) => m.href)
+  const tubes = media.filter((m) => m.href && !videos.includes(m))
   const cards = media.filter((m) => m.ratio === 'cards')
   const photos = media.filter((m) => !videos.includes(m) && !tubes.includes(m) && !cards.includes(m))
+  return (
+    <>
+      {cards.length > 0 && (
+        <div className="grid-two">
+          {cards.map((m) => (m.covers ? <BlogStrip key={m.label} m={m} /> : <CardStrip key={m.src} m={m} />))}
+        </div>
+      )}
+      {tubes.length > 0 && (
+        <div className="grid-two">
+          {tubes.map((m) => (
+            <YouTube key={m.href} m={m} />
+          ))}
+        </div>
+      )}
+      {photos.length > 0 && <Gallery items={photos} layout={work.award ? 'brand' : 'even'} />}
+      {videos.length > 0 && (
+        <div className={videos.length > 1 ? 'grid-two' : undefined}>
+          {videos.map((m) => (
+            <div key={m.src} className="clip">
+              <Player src={m.src!} poster={m.poster} duration={m.duration} label={m.title ?? work.title} tall={m.ratio === 'story'} playAt={m.playAt} />
+              {m.href && (
+                <a href={m.href} {...ext} className="go" aria-label={`${m.title} 인스타그램 새 탭에서 보기`}>
+                  ↗
+                </a>
+              )}
+              <Caption m={m.title ? { ...m, duration: undefined } : m} />
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+export function Results({ work }: { work: Work }) {
+  const media = work.media.filter((m) => showPending || m.src || m.covers)
+  const sections = [...new Set(media.flatMap((m) => m.section ?? []))]
   const o = work.outcome
 
   return (
@@ -81,41 +137,31 @@ export function Results({ work }: { work: Work }) {
       <section className="result">
         <div className="result-head">
           <h2>결과물</h2>
-          {cards.some((m) => m.hrefs) && (
+          {media.some((m) => m.hrefs) && (
             <p>
               <span role="img" aria-label="화살표 아이콘" className="go">
                 ↗
               </span>
-              을 누르면 인스타그램으로 이동합니다
+              을 누르면 {media.some((m) => m.covers) ? '인스타그램이나 블로그로' : '인스타그램으로'} 이동합니다
             </p>
           )}
         </div>
         {work.resultNote && <p>{work.resultNote}</p>}
-        {cards.length > 0 && (
-          <div className="grid-two">
-            {cards.map((m) => (
-              <CardStrip key={m.src} m={m} />
-            ))}
+        {sections.length > 0 && (
+          <div className="parts">
+            {sections.map((name) => {
+              const items = media.filter((m) => m.section === name)
+              return (
+                // 하나뿐인 구역은 넓은 화면에서 반 칸만 차지해 옆 구역과 나란히 놓인다
+                <section key={name} className={items.length === 1 ? 'part part-half' : 'part'}>
+                  <h3>{name}</h3>
+                  <MediaBlocks media={items} work={work} />
+                </section>
+              )
+            })}
           </div>
         )}
-        {tubes.length > 0 && (
-          <div className="grid-two">
-            {tubes.map((m) => (
-              <YouTube key={m.href} m={m} />
-            ))}
-          </div>
-        )}
-        {photos.length > 0 && <Gallery items={photos} layout={work.award ? 'brand' : 'even'} />}
-        {videos.length > 0 && (
-          <div className={videos.length > 1 ? 'grid-two' : undefined}>
-            {videos.map((m) => (
-              <div key={m.src}>
-                <Player src={m.src!} poster={m.poster} duration={m.duration} label={m.title ?? work.title} tall={m.ratio === 'story'} playAt={m.playAt} />
-                <Caption m={m.title ? { ...m, duration: undefined } : m} />
-              </div>
-            ))}
-          </div>
-        )}
+        <MediaBlocks media={media.filter((m) => !m.section)} work={work} />
         {work.links && (
           <ul className="links" aria-label="바깥 링크">
             {work.links.map((l) => (

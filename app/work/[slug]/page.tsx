@@ -4,7 +4,7 @@ import { DetailWindow } from '@/components/aero/detail-window'
 import { InfoFields } from '@/components/aero/info-fields'
 import { LogoBox, SharedTransition, ToolList, visibleLines } from '@/components/aero/parts'
 import { Results } from '@/components/aero/results'
-import { getWork, works } from '@/lib/works'
+import { getWork, navNameOf, works } from '@/lib/works'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -24,7 +24,7 @@ export default async function WorkPage({ params }: Props) {
   const found = getWork((await params).slug)
   if (!found) notFound()
   const { work, index, prev, next } = found
-  const nav = (w: typeof prev) => (w ? { slug: w.slug, short: w.short } : null)
+  const nav = (w: typeof prev) => (w ? { slug: w.slug, name: navNameOf(w) } : null)
 
   return (
     <main className="detail">
@@ -32,7 +32,7 @@ export default async function WorkPage({ params }: Props) {
         <DetailWindow
           key={work.slug}
           title={work.title}
-          crumb={[work.award ? '수상' : '활동·경력', work.short]}
+          crumb={[work.award ? '수상' : '활동·경력', navNameOf(work)]}
           count={`${index + 1} / ${works.length}`}
           prev={nav(prev)}
           next={nav(next)}

@@ -15,6 +15,8 @@ export const TOOLS = {
 export type ToolId = keyof typeof TOOLS
 
 export type Media = {
+  /** 결과물을 나눠 보여줄 구역 이름. 적은 순서대로 나온다. 없으면 나누지 않는다 */
+  section?: string
   label: string
   ratio: 'video' | 'square' | 'portrait' | 'landscape' | 'wide' | 'story' | 'cards'
   title?: string
@@ -28,12 +30,14 @@ export type Media = {
   alt?: string
   /** 브랜드형에서 가로를 꽉 채울 사진 */
   span?: boolean
-  /** 누르면 새 탭으로 여는 주소 */
+  /** 누르면 새 탭으로 여는 주소. 영상(.mp4)이면 화면 위의 ↗ 버튼에 연결된다 */
   href?: string
   /** 카드뉴스 표지를 나눌 칸 수. 없으면 3칸 */
   parts?: number
   /** 나눈 칸에 왼쪽부터 연결할 게시물 주소 */
   hrefs?: string[]
+  /** 글마다 표지가 따로 있는 블로그. 정사각형 칸으로 보여준다 */
+  covers?: { title: string; src: string; href: string }[]
 }
 
 export type Outcome = {
@@ -61,8 +65,8 @@ export type Work = {
   /** 이 활동에서 쓴 프로그램 */
   tools: ToolId[]
   summary: string
-  /** 작업표시줄에 쓰는 짧은 이름 */
-  short: string
+  /** 하단 버튼과 경로에 쓸 이름. 없으면 title을 그대로 쓴다 */
+  navName?: string
   /** 한 줄이 배열 한 칸. [확인 필요]가 든 줄은 제출할 때 숨는다. */
   task?: string[]
   role?: string[]
@@ -78,7 +82,6 @@ export type Work = {
 export const works: Work[] = [
   {
     slug: 'hansol',
-    short: '한솔',
     org: '한솔그룹',
     logo: { src: '/works/logo-hansol.jpg', alt: '한솔그룹' },
     title: '한솔그룹 AI숏폼 공모전',
@@ -107,7 +110,6 @@ export const works: Work[] = [
   },
   {
     slug: 'lsmtron',
-    short: 'LS엠트론',
     org: 'LS엠트론',
     logo: { src: '/works/logo-lsmtron.svg', alt: 'LS엠트론' },
     title: 'LS트랙터 UGC 공모전',
@@ -135,7 +137,6 @@ export const works: Work[] = [
   },
   {
     slug: 'gochujang',
-    short: '주안말 고추장',
     org: '조원2동',
     logo: { src: '/works/gochujang-logo.jpg', alt: '주안말 고추장' },
     title: '조원2동 특화 고추장 브랜드 디자인',
@@ -170,7 +171,6 @@ export const works: Work[] = [
   },
   {
     slug: 'acentia',
-    short: 'ACENTIA',
     org: '아주대학교',
     logo: { src: '/works/acentia-logo.png', alt: 'ACENTIA' },
     title: '아주대 강의페어링 공모전',
@@ -205,7 +205,6 @@ export const works: Work[] = [
   },
   {
     slug: 'dreamkium',
-    short: '꿈키움',
     org: '현대건설',
     logo: { src: '/works/logo-dreamkium-full.png', alt: '꿈키움' },
     title: '현대건설 꿈키움 멘토링 서포터즈',
@@ -225,27 +224,29 @@ export const works: Work[] = [
       '성과보고영상은 강의 예능 형식을 빌려, 멘토들이 칠판 앞에서 멘토링 경험을 강의하듯 들려주는 구성으로 만들었습니다.',
     ],
     media: [
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
       // 첫 칸 게시물 주소. 가운데와 오른쪽 칸의 주소를 받으면 두 번째, 세 번째를 바꾼다
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/'] },
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '5월의 진로 멘토링 카드뉴스', src: '/works/dreamkium-card-2.jpg', alt: '5월의 진로 멘토링 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DZmw_YfE90E/', 'https://www.instagram.com/p/DZmwlmqE2Ev/', 'https://www.instagram.com/p/DZmwb7RkyFD/'] },
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '함께 꿈키움 day 카드뉴스', src: '/works/dreamkium-card-3.jpg', alt: '함께 꿈키움 day 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DeN8UEWE16L/', 'https://www.instagram.com/p/DeN8PGLkyKl/', 'https://www.instagram.com/p/DeN78OMEwZ3/'] },
-      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
-      { label: '영상', ratio: 'story', title: '꿈키움 빌드업데이', duration: '2:44', src: '/works/dreamkium-buildup.mp4', poster: '/works/dreamkium-buildup.jpg' },
-      { label: '영상', ratio: 'story', title: '대학생 멘토 MT', duration: '1:47', src: '/works/dreamkium-mt.mp4', poster: '/works/dreamkium-mt.jpg' },
-      { label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', duration: '8:40', src: '/works/dreamkium-report.jpg', href: 'https://youtu.be/vyPN-oLm_pA' },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/'] },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '5월의 진로 멘토링 카드뉴스', src: '/works/dreamkium-card-2.jpg', alt: '5월의 진로 멘토링 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DZmw_YfE90E/', 'https://www.instagram.com/p/DZmwlmqE2Ev/', 'https://www.instagram.com/p/DZmwb7RkyFD/'] },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '함께 꿈키움 day 카드뉴스', src: '/works/dreamkium-card-3.jpg', alt: '함께 꿈키움 day 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DeN8UEWE16L/', 'https://www.instagram.com/p/DeN8PGLkyKl/', 'https://www.instagram.com/p/DeN78OMEwZ3/'] },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
+      { section: '인스타그램 릴스', label: '영상', ratio: 'story', title: '꿈키움 빌드업데이', duration: '2:44', src: '/works/dreamkium-buildup.mp4', poster: '/works/dreamkium-buildup.jpg', href: 'https://www.instagram.com/reel/Db2XoVUTtKJ/' },
+      { section: '인스타그램 릴스', label: '영상', ratio: 'story', title: '대학생 멘토 MT', duration: '1:47', src: '/works/dreamkium-mt.mp4', poster: '/works/dreamkium-mt.jpg', href: 'https://www.instagram.com/reel/DdQbKHwzFgH/' },
+      { section: '성과보고영상', label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', duration: '8:40', src: '/works/dreamkium-report.jpg', href: 'https://youtu.be/vyPN-oLm_pA' },
+      {
+        section: '블로그',
+        label: '블로그',
+        ratio: 'cards',
+        covers: [
+          { title: '연합활동 1차 꿈키움 미니 운동회', src: '/works/dreamkium-blog-2.jpg', href: 'https://blog.naver.com/dreammentoring/224292237849' },
+          { title: '10월 학습&진로 멘토링', src: '/works/dreamkium-blog-8.jpg', href: 'https://blog.naver.com/dreammentoring/224477010285' },
+        ],
+      },
     ],
     outcome: null,
-    links: [
-      { label: '릴스: 디에이치 갤러리 탐방', href: 'https://www.instagram.com/reel/Db2XoVUTtKJ/' },
-      { label: '블로그: 5월 진로 멘토링', href: 'https://blog.naver.com/dreammentoring/224311779113' },
-      { label: '블로그: 10월 학습&진로 멘토링', href: 'https://blog.naver.com/dreammentoring/224477010285' },
-      { label: '인스타그램 @dream_mentoring', href: 'https://www.instagram.com/dream_mentoring/' },
-    ],
   },
   {
     slug: 'jobcenter',
-    short: '일자리플러스센터',
     org: '아주대 대학일자리플러스센터',
     logo: { src: '/works/logo-jobcenter.png', alt: '아주대학교 대학일자리플러스센터' },
     title: '아주대 대학일자리플러스센터 서포터즈',
@@ -269,14 +270,12 @@ export const works: Work[] = [
       { label: '영상 16:9', ratio: 'video', title: '졸업생 특화 프로그램 소개', duration: '2:41', src: '/works/jobcenter-2.jpg', href: 'https://www.youtube.com/watch?v=E9xO6siv8eM' },
       { label: '영상 16:9', ratio: 'video', title: '비교과 필 무렵 현장 스케치', duration: '2:37', src: '/works/jobcenter-3.jpg', href: 'https://www.youtube.com/watch?v=8QBJoTjT3vc' },
       { label: '영상 16:9', ratio: 'video', title: '취뽀할 수 있도록 기도해드려요', duration: '1:54', src: '/works/jobcenter-4.jpg', href: 'https://www.youtube.com/watch?v=1XaIqZ_rKwc' },
-      { label: '행사 부스 사진', ratio: 'landscape', src: '/works/jobcenter-booth-1.jpg', alt: '뽑기 기계와 기념품을 놓은 행사 부스' },
-      { label: '행사 부스 사진', ratio: 'landscape', src: '/works/jobcenter-booth-2.jpg', alt: '교내 행사장에 차린 센터 부스' },
     ],
     outcome: null,
   },
   {
     slug: 'academy',
-    short: '이안학원',
+    navName: '이안학원 디자이너',
     org: '학원',
     logo: { src: '/works/logo-ian-blue.png', alt: '이안학원' },
     title: '학원 디자이너',
@@ -303,7 +302,6 @@ export const works: Work[] = [
   },
   {
     slug: 'library',
-    short: '미디어월',
     org: '아주대학교 중앙도서관',
     logo: { src: '/works/logo-library.png', alt: '아주대학교 중앙도서관' },
     title: '중앙도서관 미디어아트 영상공모전',
@@ -346,3 +344,5 @@ export function getWork(slug: string) {
 
 export const awardedWorks = works.filter((w) => w.award)
 export const otherWorks = works.filter((w) => !w.award)
+
+export const navNameOf = (w: Work) => w.navName ?? w.title

@@ -60,6 +60,111 @@ h2 {
 }
 .name-hero::after {
   background-image: url('/aero/name-front.webp');
+  animation: bubble-bob 7s ease-in-out infinite alternate;
+}
+/* 홀씨가 날아간 민들레. 마우스를 올리면 온전한 민들레와 자연스럽게 바뀐다 (dandelion.tsx) */
+.name-hero .dandelion-blown {
+  position: absolute;
+  top: -0.219em;
+  left: -0.147em;
+  width: 4.274em;
+  height: 3.906em;
+  background: url('/aero/name-back-blown.webp') 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.4s ease-in-out;
+}
+.name-hero::before {
+  transition: opacity 2.4s ease-in-out;
+}
+.name-hero[data-blown]::before {
+  opacity: 0;
+  transition: opacity 0.9s ease-out 0.15s;
+}
+.name-hero[data-blown] .dandelion-blown {
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
+}
+.name-hero .dandelion-touch {
+  position: absolute;
+  z-index: 1;
+  top: 0.27em;
+  left: 2.906em;
+  width: 1.16em;
+  height: 1.16em;
+  border-radius: 50%;
+}
+.seed-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.seed-layer img {
+  position: absolute;
+  max-width: none;
+  filter: drop-shadow(0 1px 2px #06386b66);
+}
+
+/* 배경에서 천천히 떠오르는 비눗방울 (bubbles.tsx). 활동 화면에서는 멈춘다 */
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bubbles i {
+  position: absolute;
+  top: 100%;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  animation: bubble-rise var(--t) linear var(--d) infinite;
+}
+.bubbles i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/aero/bubble.webp') center / contain no-repeat;
+  animation: bubble-sway 9s ease-in-out var(--d) infinite alternate;
+}
+body:has(.detail-body) .bubbles i,
+body:has(.detail-body) .bubbles i::before {
+  animation-play-state: paused;
+}
+@keyframes bubble-rise {
+  from {
+    transform: translateY(10%);
+  }
+  to {
+    transform: translateY(calc(-100vh - 115%));
+  }
+}
+@keyframes bubble-sway {
+  from {
+    transform: translateX(-18px) rotate(-5deg);
+  }
+  to {
+    transform: translateX(20px) rotate(6deg);
+  }
+}
+@keyframes bubble-bob {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 639px) {
+  .bubbles i {
+    scale: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubbles i {
+    top: var(--y);
+  }
 }
 .name-hero span[aria-hidden] {
   position: relative;
@@ -154,7 +259,6 @@ h2 {
   right: -6px;
   width: 42px;
   height: auto;
-  transform: rotate(9deg);
   filter: drop-shadow(0 2px 3px #0b4a8a59);
   pointer-events: none;
 }

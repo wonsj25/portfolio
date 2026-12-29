@@ -2,8 +2,9 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Audiowide, Michroma } from 'next/font/google'
 import localFont from 'next/font/local'
+import { Bubbles } from '@/components/aero/bubbles'
 import { Taskbar } from '@/components/aero/taskbar'
-import { profile, works } from '@/lib/works'
+import { profile, works, navNameOf } from '@/lib/works'
 import './globals.css'
 import './look.css'
 
@@ -39,8 +40,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko" className={`${pretendard.variable} ${gulim.variable} ${michroma.variable} ${display.variable}`}>
       <body>
         <div className="wallpaper" aria-hidden />
+        <Bubbles />
         {children}
-        <Taskbar items={works.map((w) => ({ slug: w.slug, short: w.short, icon: iconOf(w) }))} />
+        <Taskbar items={works.map((w) => ({ slug: w.slug, name: navNameOf(w), icon: iconOf(w) }))} />
         {process.env.NODE_ENV === 'production' && process.env.VERCEL && <Analytics />}
       </body>
     </html>

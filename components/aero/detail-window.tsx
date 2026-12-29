@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useDrag } from './use-drag'
 
-type Nav = { slug: string; short: string } | null
+type Nav = { slug: string; name: string } | null
 
 export function DetailWindow(props: {
   title: string
@@ -38,7 +38,7 @@ export function DetailWindow(props: {
   return (
     <div className={cn('detail-stage', max && 'is-max')}>
       {prev && (
-        <Link href={`/work/${prev.slug}`} className="side side-prev" aria-label={`이전 활동: ${prev.short}`}>
+        <Link href={`/work/${prev.slug}`} className="side side-prev" aria-label={`이전 활동: ${prev.name}`}>
           <span aria-hidden className="tri tri-left" />
         </Link>
       )}
@@ -81,20 +81,20 @@ export function DetailWindow(props: {
             <div className="bottom-nav">
               {prev ? (
                 <Link href={`/work/${prev.slug}`} className="gel">
-                  이전: {prev.short}
+                  이전: {prev.name}
                 </Link>
               ) : (
                 <span />
               )}
               <Link href={next ? `/work/${next.slug}` : '/'} className="gel gel-green">
-                {next ? `다음: ${next.short}` : '목록으로'}
+                {next ? `다음: ${next.name}` : '목록으로'}
               </Link>
             </div>
           </div>
         </div>
       </article>
       {next && (
-        <Link href={`/work/${next.slug}`} className="side side-next" aria-label={`다음 활동: ${next.short}`}>
+        <Link href={`/work/${next.slug}`} className="side side-next" aria-label={`다음 활동: ${next.name}`}>
           <span aria-hidden className="tri tri-right" />
         </Link>
       )}

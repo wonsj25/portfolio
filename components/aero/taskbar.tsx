@@ -6,7 +6,13 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Icon, type IconName } from './parts'
 
-export function Taskbar({ items }: { items: { slug: string; short: string; icon: IconName }[] }) {
+/** 이름을 단어 사이에서 두 줄로 나눴을 때 긴 줄의 글자 수. 버튼 폭을 이름 길이에 맞추는 데 쓴다. */
+function twoLineWidth(name: string) {
+  const words = name.split(' ')
+  return Math.min(...words.map((_, i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length)))
+}
+
+export function Taskbar({ items }: { items: { slug: string; name: string; icon: IconName }[] }) {
   const slug = usePathname().match(/^\/work\/([^/]+)/)?.[1]
   const index = items.findIndex((i) => i.slug === slug)
   const next = index >= 0 ? items[index + 1] : undefined
@@ -20,10 +26,10 @@ export function Taskbar({ items }: { items: { slug: string; short: string; icon:
       </Link>
       <ul>
         {items.map((i) => (
-          <li key={i.slug}>
+          <li key={i.slug} style={{ '--n': twoLineWidth(i.name) } as React.CSSProperties}>
             <Link href={`/work/${i.slug}`} aria-current={i.slug === slug ? 'page' : undefined} className="task">
               <Icon name={i.icon} />
-              <span>{i.short}</span>
+              <span>{i.name}</span>
             </Link>
           </li>
         ))}
@@ -38,7 +44,7 @@ export function Taskbar({ items }: { items: { slug: string; short: string; icon:
           </Link>
           {next && (
             <Link href={`/work/${next.slug}`} className="gel gel-green">
-              다음: {next.short}
+              다음: {next.name}
             </Link>
           )}
         </div>
