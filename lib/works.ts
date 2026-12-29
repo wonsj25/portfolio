@@ -28,7 +28,9 @@ export type Media = {
   span?: boolean
   /** 누르면 새 탭으로 여는 주소 */
   href?: string
-  /** 이어진 카드뉴스 표지를 같은 너비로 나눠 왼쪽부터 연결할 게시물 주소 */
+  /** 카드뉴스 표지를 나눌 칸 수. 없으면 3칸 */
+  parts?: number
+  /** 나눈 칸에 왼쪽부터 연결할 게시물 주소 */
   hrefs?: string[]
 }
 
@@ -214,7 +216,7 @@ export const works: Work[] = [
       '꿈키움 멘토링의 활동 내용과 소식을 SNS로 알리는 일이었습니다.',
     ],
     role: [
-      '3인 서포터즈 팀에서 카드뉴스 4세트, 릴스 2편, 블로그 글을 제작했습니다.',
+      '3인 서포터즈 팀에서 카드뉴스 5세트, 릴스 2편, 블로그 글을 제작했습니다.',
       '수료식용 성과보고영상을 기획했습니다.',
     ],
     intent: [
@@ -222,6 +224,7 @@ export const works: Work[] = [
       '성과보고영상은 인기 예능 형식을 빌려, 멘토와 멘티가 서로의 소개서를 읽고 소감을 나누는 인터뷰로 구성했습니다.',
     ],
     media: [
+      { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지' },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '5월의 진로 멘토링 카드뉴스', src: '/works/dreamkium-card-2.jpg', alt: '5월의 진로 멘토링 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DZmw_YfE90E/', 'https://www.instagram.com/p/DZmwlmqE2Ev/', 'https://www.instagram.com/p/DZmwb7RkyFD/'] },
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '함께 꿈키움 day 카드뉴스', src: '/works/dreamkium-card-3.jpg', alt: '함께 꿈키움 day 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DeN8UEWE16L/', 'https://www.instagram.com/p/DeN8PGLkyKl/', 'https://www.instagram.com/p/DeN78OMEwZ3/'] },
@@ -233,8 +236,8 @@ export const works: Work[] = [
     ],
     outcome: null,
     links: [
-      { label: '발대식·오리엔테이션 게시물 1', href: 'https://www.instagram.com/p/DXQwZqcAFpC/' },
-      { label: '발대식·오리엔테이션 게시물 2', href: 'https://www.instagram.com/p/DXQv9j5gL6P/' },
+      { label: '오리엔테이션 게시물 1', href: 'https://www.instagram.com/p/DXQwZqcAFpC/' },
+      { label: '오리엔테이션 게시물 2', href: 'https://www.instagram.com/p/DXQv9j5gL6P/' },
       { label: '릴스: 디에이치 갤러리 탐방', href: 'https://www.instagram.com/reel/Db2XoVUTtKJ/' },
       { label: '릴스: 대학생 멘토 MT', href: 'https://www.instagram.com/reel/DdQbKHwzFgH/' },
       { label: '블로그: 5월 진로 멘토링', href: 'https://blog.naver.com/dreammentoring/224311779113' },

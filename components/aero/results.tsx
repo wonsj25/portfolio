@@ -15,21 +15,43 @@ function Caption({ m }: { m: Media }) {
   )
 }
 
+/** 인스타그램 피드처럼 표지를 칸마다 나누고, 칸을 누르면 그 게시물을 연다. (PRD D-6) */
 function CardStrip({ m }: { m: Media }) {
+  const parts = m.parts ?? 3
   return (
     <div>
       <div className="strip">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={m.src} alt={m.alt ?? m.label} loading="lazy" />
-        {m.hrefs && (
-          <div className="strip-links">
-            {m.hrefs.map((href, i) => (
-              <a key={href} href={href} {...ext} aria-label={`${m.title} 게시물 ${i + 1} 새 탭에서 보기`} />
-            ))}
-          </div>
-        )}
+        {Array.from({ length: parts }, (_, i) => {
+          const href = m.hrefs?.[i]
+          const image = (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={m.src}
+              alt={!m.hrefs && i === 0 ? (m.alt ?? m.label) : ''}
+              loading="lazy"
+              style={{ width: `${parts * 100}%`, marginLeft: `${i * -100}%` }}
+            />
+          )
+          if (!href)
+            return (
+              <span key={i} className="strip-cell">
+                {image}
+              </span>
+            )
+          return (
+            <a key={i} href={href} {...ext} className="strip-cell" aria-label={`${m.title} 게시물 ${i + 1} 새 탭에서 보기`}>
+              {image}
+              <span aria-hidden className="strip-go">
+                ↗
+              </span>
+            </a>
+          )
+        })}
       </div>
-      <Caption m={m} />
+      <p className="caption">
+        <span>{m.title}</span>
+        {m.hrefs && <span className="strip-hint">칸을 눌러 게시물 보기</span>}
+      </p>
     </div>
   )
 }
