@@ -41,17 +41,14 @@ function CardStrip({ m }: { m: Media }) {
           return (
             <a key={i} href={href} {...ext} className="strip-cell" aria-label={`${m.title} 게시물 ${i + 1} 새 탭에서 보기`}>
               {image}
-              <span aria-hidden className="strip-go">
+              <span aria-hidden className="go">
                 ↗
               </span>
             </a>
           )
         })}
       </div>
-      <p className="caption">
-        <span>{m.title}</span>
-        {m.hrefs && <span className="strip-hint">칸을 눌러 게시물 보기</span>}
-      </p>
+      <Caption m={m} />
     </div>
   )
 }
@@ -82,7 +79,17 @@ export function Results({ work }: { work: Work }) {
   return (
     <>
       <section className="result">
-        <h2>결과물</h2>
+        <div className="result-head">
+          <h2>결과물</h2>
+          {cards.some((m) => m.hrefs) && (
+            <p>
+              <span role="img" aria-label="화살표 아이콘" className="go">
+                ↗
+              </span>
+              을 누르면 인스타그램으로 이동합니다
+            </p>
+          )}
+        </div>
         {work.resultNote && <p>{work.resultNote}</p>}
         {cards.length > 0 && (
           <div className="grid-two">

@@ -112,7 +112,7 @@
   - 수료식용 성과보고영상을 기획했습니다.
 - 의도
   - 릴스는 모이는 순간부터 활동, 인터뷰까지 순서대로 담아 현장을 따라가듯 볼 수 있게 했습니다.
-  - 성과보고영상은 인기 예능 형식을 빌려, 멘토와 멘티가 서로의 소개서를 읽고 소감을 나누는 인터뷰로 구성했습니다.
+  - 성과보고영상은 강의 예능 형식을 빌려, 멘토들이 칠판 앞에서 멘토링 경험을 강의하듯 들려주는 구성으로 만들었습니다.
 - 성과: 공식 인스타그램·블로그에 게시
 
 ### 6. 아주대 대학일자리플러스센터 서포터즈 (`jobcenter`)
@@ -168,11 +168,10 @@ media: [{ label: '영상', ratio: 'video', duration: '0:43', src: '/works/librar
 outcome: null,
 
 // dreamkium (5번) media 맨 뒤
-{ label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', tbd: true },
-// 유튜브에 일부 공개로 올린 뒤 src(대표 화면), href(유튜브 주소), duration을 넣고 tbd를 지운다
+{ label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', duration: '8:40', src: '/works/dreamkium-report.jpg', href: 'https://youtu.be/vyPN-oLm_pA' },
 ```
 
-- 성과보고영상 원본은 4.9GB라 사이트에 직접 넣지 않는다. 주소를 받기 전에는 빈칸으로 두고, 제출용 배포에서는 숨긴다.
+- 성과보고영상 원본은 4.9GB라 사이트에 직접 넣지 않는다. 유튜브에 일부 공개로 올린 영상을 새 탭으로 연다.
 - `library.mp4`는 원본 390MB를 9.6MB로 줄인 파일이다. 원본은 배포하지 않는다.
 
 ## 6. 활용툴 코드
@@ -342,6 +341,6 @@ export function ToolList({ tools, className }: { tools: readonly ToolId[]; class
 ## 9. 넣을 자료
 
 - [ ] `public/works`에 툴 로고 6개, `library.mp4`, `library.jpg`
-- [ ] 꿈키움 성과보고영상 유튜브 주소, 길이, 대표 화면
+- [x] 꿈키움 성과보고영상 유튜브 주소, 길이, 대표 화면
 - [ ] 중앙도서관 또는 아주대학교 로고
 - [ ] 이안학원 홍보물을 만들 때의 의도

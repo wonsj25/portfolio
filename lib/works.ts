@@ -221,7 +221,7 @@ export const works: Work[] = [
     ],
     intent: [
       '릴스는 모이는 순간부터 활동, 인터뷰까지 순서대로 담아 현장을 따라가듯 볼 수 있게 했습니다.',
-      '성과보고영상은 인기 예능 형식을 빌려, 멘토와 멘티가 서로의 소개서를 읽고 소감을 나누는 인터뷰로 구성했습니다.',
+      '성과보고영상은 강의 예능 형식을 빌려, 멘토들이 칠판 앞에서 멘토링 경험을 강의하듯 들려주는 구성으로 만들었습니다.',
     ],
     media: [
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
@@ -232,8 +232,7 @@ export const works: Work[] = [
       { label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
       { label: '영상', ratio: 'story', title: '꿈키움 빌드업데이', duration: '2:44', src: '/works/dreamkium-buildup.mp4', poster: '/works/dreamkium-buildup.jpg' },
       { label: '영상', ratio: 'story', title: '대학생 멘토 MT', duration: '1:47', src: '/works/dreamkium-mt.mp4', poster: '/works/dreamkium-mt.jpg' },
-      // 유튜브에 일부 공개로 올린 뒤 src(대표 화면), href(유튜브 주소), duration을 넣고 tbd를 지운다
-      { label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', tbd: true },
+      { label: '성과보고영상', ratio: 'video', title: '12기 성과보고영상(수료식용)', duration: '8:40', src: '/works/dreamkium-report.jpg', href: 'https://youtu.be/vyPN-oLm_pA' },
     ],
     outcome: null,
     links: [
