@@ -8,10 +8,13 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' }
 function Caption({ m }: { m: Media }) {
   if (!m.title) return null
   return (
-    <p className="caption">
-      <span>{m.title}</span>
-      {m.duration && <span className="time">{m.duration}</span>}
-    </p>
+    <>
+      <p className="caption">
+        <span>{m.title}</span>
+        {m.duration && <span className="time">{m.duration}</span>}
+      </p>
+      {m.desc && <p className="caption-desc">{m.desc}</p>}
+    </>
   )
 }
 
@@ -146,7 +149,7 @@ export function Results({ work }: { work: Work }) {
             </p>
           )}
         </div>
-        {work.resultNote && <p>{work.resultNote}</p>}
+        {work.resultNote?.map((n) => <p key={n}>{n}</p>)}
         {sections.length > 0 && (
           <div className="parts">
             {sections.map((name) => {

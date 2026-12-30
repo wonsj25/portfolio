@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = getWork((await params).slug)
   if (!found) return {}
   const title = `${found.work.title} — 원서진 포트폴리오`
-  const description = found.work.summary
+  const description = found.work.summary.replaceAll('\n', ' ')
   return { title, description, openGraph: { title, description, images: [{ url: '/aero/og.jpg', width: 1200, height: 630 }] } }
 }
 

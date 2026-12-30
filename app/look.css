@@ -415,3 +415,54 @@ body:has(.detail-body) .bubbles i::before {
     font-size: min(25.6cqw, 17.4vh);
   }
 }
+
+/* 소개의 작품 이름은 한 줄 따로, 성과의 부연 설명과 영상 설명은 작은 글씨로 */
+.info-summary {
+  white-space: pre-line;
+}
+.outcome p:not(.headline) {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #46637c;
+}
+.caption-desc {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #46637c;
+}
+
+/* 휴대폰에서는 이름표가 자리를 차지하지 않게 한다. 화면 읽기 프로그램은 그대로 읽는다 */
+@media (max-width: 1023px) {
+  .task-name {
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* 과제, 내 역할, 의도: 문장마다 앞에 작은 유리구슬을 붙인다 */
+.fields p,
+.tabs [role='tabpanel'] p {
+  position: relative;
+  padding-left: 17px;
+}
+.fields p + p,
+.tabs [role='tabpanel'] p + p {
+  margin-top: 7px;
+}
+.fields p::before,
+.tabs [role='tabpanel'] p::before {
+  content: '';
+  position: absolute;
+  top: calc(0.5lh - 4.5px);
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 26%, #fff 0 14%, #ffffff00 40%), radial-gradient(circle at 50% 105%, #bdf0ff, #2f9be6 62%, #0f6fc0);
+  box-shadow: 0 1px 2px #0b4a8a59;
+}
