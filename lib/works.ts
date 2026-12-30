@@ -235,8 +235,7 @@ export const works: Work[] = [
     ],
     media: [
       { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 오리엔테이션 카드뉴스', src: '/works/dreamkium-card-5.jpg', alt: '12기 오리엔테이션 카드뉴스 표지', parts: 2, hrefs: ['https://www.instagram.com/p/DXQwZqcAFpC/', 'https://www.instagram.com/p/DXQv9j5gL6P/'] },
-      // 첫 칸 게시물 주소. 가운데와 오른쪽 칸의 주소를 받으면 두 번째, 세 번째를 바꾼다
-      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgPH1gAaa/'] },
+      { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 발대식 카드뉴스', src: '/works/dreamkium-card-1.jpg', alt: '12기 발대식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DXTgPH1gAaa/', 'https://www.instagram.com/p/DXTgJi7AECJ/', 'https://www.instagram.com/p/DXTgE1VABFO/'] },
       { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '5월의 진로 멘토링 카드뉴스', src: '/works/dreamkium-card-2.jpg', alt: '5월의 진로 멘토링 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DZmw_YfE90E/', 'https://www.instagram.com/p/DZmwlmqE2Ev/', 'https://www.instagram.com/p/DZmwb7RkyFD/'] },
       { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '함께 꿈키움 day 카드뉴스', src: '/works/dreamkium-card-3.jpg', alt: '함께 꿈키움 day 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DeN8UEWE16L/', 'https://www.instagram.com/p/DeN8PGLkyKl/', 'https://www.instagram.com/p/DeN78OMEwZ3/'] },
       { section: '인스타그램 카드뉴스', label: 'SNS 콘텐츠', ratio: 'cards', title: '12기 수료식 카드뉴스', src: '/works/dreamkium-card-4.jpg', alt: '12기 수료식 카드뉴스 표지', hrefs: ['https://www.instagram.com/p/DgtlR21EtHM/', 'https://www.instagram.com/p/DgtlJGvkoxo/', 'https://www.instagram.com/p/DgtlAuGklx0/'] },
