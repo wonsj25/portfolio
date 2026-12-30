@@ -6,10 +6,16 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Icon, type IconName } from './parts'
 
-/** 이름을 단어 사이에서 두 줄로 나눴을 때 긴 줄의 글자 수. 버튼 폭을 이름 길이에 맞추는 데 쓴다. */
-function twoLineWidth(name: string) {
-  const words = name.split(' ')
-  return Math.min(...words.map((_, i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length)))
+/** 하단 버튼에 넣는 흰색 로고와 높이(px). 글자 크기가 서로 비슷해 보이게 맞춘 값이다. */
+const LOGOS: Record<string, [src: string, height: number]> = {
+  hansol: ['/works/white-hansol.webp', 18],
+  lsmtron: ['/works/white-lsmtron.svg', 19],
+  gochujang: ['/works/white-gochujang.webp', 33],
+  acentia: ['/works/white-acentia.webp', 27],
+  dreamkium: ['/works/white-dreamkium.webp', 28],
+  jobcenter: ['/works/white-jobcenter.webp', 27],
+  academy: ['/works/white-academy.webp', 16],
+  library: ['/works/white-library.webp', 27],
 }
 
 export function Taskbar({ items }: { items: { slug: string; name: string; icon: IconName }[] }) {
@@ -26,10 +32,20 @@ export function Taskbar({ items }: { items: { slug: string; name: string; icon: 
       </Link>
       <ul>
         {items.map((i) => (
-          <li key={i.slug} style={{ '--n': twoLineWidth(i.name) } as React.CSSProperties}>
+          <li key={i.slug}>
             <Link href={`/work/${i.slug}`} aria-current={i.slug === slug ? 'page' : undefined} className="task">
-              <Icon name={i.icon} />
-              <span>{i.name}</span>
+              {LOGOS[i.slug] ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={LOGOS[i.slug][0]} alt="" style={{ height: LOGOS[i.slug][1] }} draggable={false} />
+                  <span className="task-name">{i.name}</span>
+                </>
+              ) : (
+                <>
+                  <Icon name={i.icon} />
+                  <span>{i.name}</span>
+                </>
+              )}
             </Link>
           </li>
         ))}

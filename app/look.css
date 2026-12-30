@@ -294,6 +294,62 @@ body:has(.detail-body) .bubbles i::before {
   box-shadow: inset 0 13px 13px -5px rgb(255 255 255 / 0.85), 0 2px 9px rgb(0 20 50 / 0.55);
 }
 
+/* 하단 버튼: 흰색 로고. 활동 이름은 마우스를 올리면 위에 뜬다 */
+.task {
+  position: relative;
+  justify-content: center;
+  padding: 0 14px;
+}
+.task img:not(.icon) {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #06386b80);
+}
+.task[aria-current] img:not(.icon) {
+  filter: brightness(0) invert(17%) sepia(60%) saturate(2000%) hue-rotate(190deg);
+}
+.task-name {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(#fffffff5, #d9f0fff5);
+  box-shadow: 0 3px 10px #06284d59;
+  padding: 6px 11px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #053763;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .taskbar ul {
+    gap: 6px;
+    overflow: visible;
+  }
+  .taskbar li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .task {
+    padding: 0 9px;
+  }
+  .task:hover .task-name,
+  .task:focus-visible .task-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .taskbar li:first-child .task-name {
+    left: 0;
+    transform: none;
+  }
+}
+
 /* 신분증 카드: 무지갯빛 표면과 마우스를 따라오는 빛 */
 .pass {
   border: 0;
