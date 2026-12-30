@@ -76,17 +76,27 @@ function BlogStrip({ m }: { m: Media }) {
   )
 }
 
+/** 유튜브 영상. 릴스와 같은 재생창 모양이고, 어디를 눌러도 유튜브가 새 탭으로 열린다. */
 function YouTube({ m }: { m: Media }) {
   return (
-    <div>
-      <a href={m.href} {...ext} className="thumb" aria-label={`${m.title} 유튜브 새 탭에서 보기`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={m.src} alt="" loading="lazy" />
-        <span aria-hidden className="big-play">
-          <span className="tri tri-right" />
+    <div className="tube">
+      <a href={m.href} {...ext} className="player" aria-label={`${m.title} 유튜브 새 탭에서 보기`}>
+        <span className="screen">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={m.src} alt="" loading="lazy" />
+          <span aria-hidden className="big-play">
+            <span className="tri tri-right" />
+          </span>
+        </span>
+        <span aria-hidden className="controls">
+          <span className="orb">
+            <span className="tri tri-right" />
+          </span>
+          <span className="track" />
+          <span className="time">{m.duration}</span>
         </span>
       </a>
-      <Caption m={m} />
+      <Caption m={{ ...m, duration: undefined }} />
     </div>
   )
 }
@@ -134,19 +144,22 @@ export function Results({ work }: { work: Work }) {
   const media = work.media.filter((m) => showPending || m.src || m.covers)
   const sections = [...new Set(media.flatMap((m) => m.section ?? []))]
   const o = work.outcome
+  const tube = media.find((m) => m.href && !m.src?.endsWith('.mp4'))
 
   return (
     <>
       <section className="result">
         <div className="result-head">
           <h2>결과물</h2>
-          {media.some((m) => m.hrefs) && (
+          {media.some((m) => m.hrefs) ? (
             <p>
               <span role="img" aria-label="화살표 아이콘" className="go">
                 ↗
               </span>
-              을 누르면 {media.some((m) => m.covers) ? '인스타그램이나 블로그로' : '인스타그램으로'} 이동합니다
+              을 누르면 해당 사이트로 이동합니다
             </p>
+          ) : (
+            tube && <p>재생 버튼을 누르면 유튜브로 이동합니다</p>
           )}
         </div>
         {work.resultNote?.map((n) => <p key={n}>{n}</p>)}

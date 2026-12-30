@@ -466,3 +466,39 @@ body:has(.detail-body) .bubbles i::before {
   background: radial-gradient(circle at 35% 26%, #fff 0 14%, #ffffff00 40%), radial-gradient(circle at 50% 105%, #bdf0ff, #2f9be6 62%, #0f6fc0);
   box-shadow: 0 1px 2px #0b4a8a59;
 }
+
+/* 유튜브 영상: 릴스와 같은 재생창 */
+.tube .player {
+  display: block;
+}
+.tube .screen {
+  display: block;
+}
+.tube .screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tube .player:hover {
+  border-color: var(--sky);
+  box-shadow: 0 4px 14px #0a254240;
+}
+.tube .track {
+  flex: 1;
+  height: 6px;
+  border: 1px solid #8ba9c4;
+  border-radius: 99px;
+  background: linear-gradient(#cfdde9, #fff);
+}
+/* 제목과 소개글은 재생창 안쪽 폭에 맞춰 놓고, 다음 줄 영상과 떨어뜨린다 */
+.tube .caption,
+.tube .caption-desc {
+  padding: 0 12px;
+}
+.tube .caption {
+  margin-top: 10px;
+}
+.grid-two:has(> .tube) {
+  row-gap: 28px;
+}
